@@ -147,7 +147,7 @@ $contactPhone = 'YOUR-PHONE-NUMBER';
 
   <main>
     <section>
-      <div class="eyebrow"><span class="pulse"></span> Website launching soon</div>
+      <div class="eyebrow"><span class="pulse"></span> Website launching soon today</div>
       <h1>Good things are <span>coming home.</span></h1>
       <p class="intro">
         We’re building a fresh online home for Finwell Mortgages.
