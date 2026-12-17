@@ -9,6 +9,7 @@ $page = array_merge([
     'path'        => '/',
     'og_image'    => '/assets/img/og-image.png',
     'body_class'  => '',
+    'head_extra'  => '',   // extra tags for <head>, e.g. calculator scripts
 ], $page ?? []);
 $canonical = absolute_url($page['path']);
 ?>
@@ -43,6 +44,7 @@ $canonical = absolute_url($page['path']);
   <link rel="stylesheet" href="<?= e(asset('css/site.css')) ?>">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="<?= e(asset('js/site.js')) ?>" defer></script>
+  <?= $page['head_extra'] ?>
 </head>
 <body class="<?= e($page['body_class']) ?>">
   <a class="skip-link" href="#main">Skip to main content</a>

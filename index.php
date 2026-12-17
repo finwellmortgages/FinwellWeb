@@ -5,12 +5,14 @@
  * Services' compliance team before going live.
  */
 require __DIR__ . '/includes/bootstrap.php';
+require SITE_ROOT . '/includes/calculators.php';
 
 $page = [
     'title'       => 'Mortgage & Protection Adviser in ' . $site['area'] . ' | Finwell Mortgages',
     'description' => 'Plain-English mortgage and protection advice from Finwell Mortgages in ' . $site['area'] . ', helping first-time buyers, home movers, landlords and business owners across the UK.',
     'path'        => '/',
     'body_class'  => 'page-home',
+    'head_extra'  => calculator_scripts(),
 ];
 
 $steps = [
@@ -114,17 +116,8 @@ require SITE_ROOT . '/includes/header.php';
       <h2 id="calculators-heading">Get a feel for <span class="accent">the numbers.</span></h2>
       <p class="section-intro">Quick estimates to help you plan. We’ll go through your real figures with you when we talk.</p>
     </div>
-    <!-- PHASE 3: replace these cards with the tabbed calculators. -->
-    <ul class="card-grid card-grid-3">
-      <?php foreach ($calculators as $calc): ?>
-        <li class="card calc-card">
-          <h3 class="card-title"><a class="card-link" href="<?= e($calc['url']) ?>"><?= e($calc['title']) ?> calculator</a></h3>
-          <p><?= e($calc['summary']) ?></p>
-          <span class="card-more" aria-hidden="true">Open calculator →</span>
-        </li>
-      <?php endforeach; ?>
-    </ul>
-    <p class="disclaimer">These calculators are for illustration only and are not a mortgage offer or advice. Results depend on your circumstances and lender criteria.</p>
+    <?= calculator_tabs('home') ?>
+    <p class="calc-more"><a class="text-link" href="/calculators/">Open the calculators on their own page<span aria-hidden="true"> →</span></a></p>
   </div>
 </section>
 
