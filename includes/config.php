@@ -40,7 +40,9 @@ $site = [
         'linkedin'  => '',
     ],
 
-    // Appointment form: the Supabase Edge Function URL (set up in phase 4).
+    // Appointment form: the submit-enquiry Edge Function URL, e.g.
+    // 'https://[PROJECT-REF].supabase.co/functions/v1/submit-enquiry'. Empty = form shows "not connected yet".
+    // See docs/supabase-setup.md.
     'enquiry_endpoint' => '',
     // Reviews: the google-reviews Edge Function URL (set up in phase 5).
     'reviews_endpoint' => '',

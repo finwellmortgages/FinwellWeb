@@ -2,7 +2,8 @@
 /*
  * Appointment / enquiry form. Used on the Home and Contact pages.
  * Field names match the Supabase `public.enquiries` table.
- * Sending is connected in phase 4 (Supabase Edge Function `submit-enquiry`).
+ * js/site.js sends it to the Supabase Edge Function `submit-enquiry`
+ * (URL set in config.php as enquiry_endpoint).
  */
 $form_id = $form_id ?? 'appointment-form';
 $min_date = date('Y-m-d');
@@ -81,6 +82,7 @@ $min_date = date('Y-m-d');
       <textarea id="<?= e($form_id) ?>-message" name="message" rows="4" maxlength="2000"
                 aria-describedby="<?= e($form_id) ?>-message-hint"></textarea>
       <p class="field-hint" id="<?= e($form_id) ?>-message-hint">Please don’t include bank details or other sensitive financial information.</p>
+      <p class="field-error" id="<?= e($form_id) ?>-message-error" hidden></p>
     </div>
 
     <!-- Spam trap: hidden from people, left empty by real visitors. -->
@@ -91,7 +93,7 @@ $min_date = date('Y-m-d');
 
     <div class="field field-full">
       <label class="choice choice-consent">
-        <input type="checkbox" name="consent" value="true" required aria-describedby="<?= e($form_id) ?>-consent-error">
+        <input type="checkbox" id="<?= e($form_id) ?>-consent" name="consent" value="true" required aria-describedby="<?= e($form_id) ?>-consent-error">
         <span><?= str_replace('Privacy Policy', '<a href="/legal/privacy/">Privacy Policy</a>', e($consent_text)) ?>.</span>
       </label>
       <input type="hidden" name="consent_text" value="<?= e($consent_text) ?>">
@@ -104,5 +106,5 @@ $min_date = date('Y-m-d');
     <p class="form-small">We’ll only use your details to respond to your enquiry.</p>
   </div>
 
-  <div class="form-status" role="status" aria-live="polite"></div>
+  <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
 </form>

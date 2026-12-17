@@ -1,0 +1,5 @@
+# Supabase CLI settings for this repo (no secrets here).
+# The website calls submit-enquiry directly, so JWT verification is off.
+# Protection comes from CORS, server-side validation, the honeypot and rate limiting.
+[functions.submit-enquiry]
+verify_jwt = false

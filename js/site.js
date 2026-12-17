@@ -1,6 +1,6 @@
 /*
  * FINWELL MORTGAGES – SITE SCRIPT
- * Menu, dropdowns and appointment form checks. No external libraries.
+ * Menu, dropdowns, appointment form checks and sending. No external libraries.
  */
 (function () {
   'use strict';
@@ -142,6 +142,8 @@
         msg: !method ? 'Choose how you’d like us to contact you' : '' },
       { input: get('preferred_date'), el: id + '-date-error',
         msg: date && date < get('preferred_date').min ? 'Choose a date from today onwards' : '' },
+      { input: get('message'), el: id + '-message-error',
+        msg: get('message').value.trim().length > 2000 ? 'Your message must be 2,000 characters or fewer' : '' },
       { input: get('consent'), el: id + '-consent-error',
         msg: !get('consent').checked ? 'Tick the box to agree to us contacting you about your enquiry' : '' }
     ];
@@ -184,6 +186,106 @@
     status.appendChild(p);
   }
 
+  // Server field names → the id suffix of each field's error message.
+  var SERVER_FIELDS = {
+    full_name: 'name', email: 'email', phone: 'phone', service: 'service',
+    contact_method: 'method', preferred_date: 'date', message: 'message', consent: 'consent'
+  };
+  var FALLBACK_TEXT = 'Please try again in a moment, or call or email us instead.';
+
+  function setBusy(form, busy) {
+    var button = form.querySelector('button[type="submit"]');
+    if (!button.getAttribute('data-label')) button.setAttribute('data-label', button.textContent);
+    button.disabled = busy;
+    button.textContent = busy ? 'Sending…' : button.getAttribute('data-label');
+    form.setAttribute('aria-busy', busy ? 'true' : 'false');
+  }
+
+  function focusStatus(form) {
+    var status = form.querySelector('.form-status');
+    status.focus();
+    if (status.scrollIntoView) status.scrollIntoView({ block: 'nearest' });
+  }
+
+  function showServerErrors(form, fields) {
+    var errors = [];
+    Object.keys(fields || {}).forEach(function (name) {
+      var suffix = SERVER_FIELDS[name];
+      var errorEl = suffix && document.getElementById(form.id + '-' + suffix + '-error');
+      if (!errorEl) return;
+      var input = name === 'contact_method' ? form.querySelector('input[name="contact_method"]') : form.elements[name];
+      fieldError(form, input, errorEl, String(fields[name]));
+      errors.push({ message: String(fields[name]), target: input });
+    });
+    return errors;
+  }
+
+  function sendEnquiry(form, endpoint) {
+    if (form.getAttribute('aria-busy') === 'true') return;
+    var get = function (name) { return form.elements[name]; };
+    var method = (form.querySelector('input[name="contact_method"]:checked') || {}).value || '';
+    var payload = {
+      full_name: get('full_name').value.trim(),
+      email: get('email').value.trim(),
+      phone: get('phone').value.trim(),
+      service: get('service').value,
+      contact_method: method,
+      preferred_date: get('preferred_date').value,
+      preferred_time: get('preferred_time').value,
+      message: get('message').value.trim(),
+      consent: get('consent').checked,
+      consent_text: get('consent_text').value,
+      source_page: window.location.pathname,
+      website: get('website').value
+    };
+
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, 15000);
+    var status = form.querySelector('.form-status');
+    status.innerHTML = '';
+    setBusy(form, true);
+
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      credentials: 'omit',
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { status: res.status, data: data || {} };
+        });
+      })
+      .then(function (result) {
+        clearTimeout(timer);
+        setBusy(form, false);
+        var data = result.data;
+        if (result.status === 200 && data.ok) {
+          form.reset();
+          showSummary(form, []);
+          showStatus(form, 'success', 'Thank you – we’ve received your enquiry',
+            'We’ll be in touch soon using the contact method you chose. You should also receive a confirmation email shortly – if you can’t see it, please check your junk folder.');
+          focusStatus(form);
+          return;
+        }
+        if (result.status === 400 && data.fields) {
+          var errors = showServerErrors(form, data.fields);
+          if (errors.length) { showSummary(form, errors); return; }
+        }
+        var title = result.status === 429 ? 'You’ve already sent us an enquiry' : 'Sorry, something went wrong';
+        showStatus(form, 'error', title, data.message || FALLBACK_TEXT);
+        focusStatus(form);
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        setBusy(form, false);
+        showStatus(form, 'error', 'We couldn’t send your enquiry',
+          'Please check your internet connection and try again, or call or email us instead.');
+        focusStatus(form);
+      });
+  }
+
   // Pre-select the service when arriving from a service page (e.g. /contact/?service=remortgage).
   var requestedService = null;
   try { requestedService = new URLSearchParams(window.location.search).get('service'); } catch (e) { /* older browsers */ }
@@ -208,13 +310,12 @@
       if (form.elements.website.value) return;
 
       var endpoint = form.getAttribute('data-endpoint');
-      if (!endpoint) {
-        // PHASE 4: sending is connected to the Supabase Edge Function.
+      if (!endpoint || !window.fetch) {
         showStatus(form, 'error', 'This form isn’t connected yet',
           'Sorry – online booking isn’t available just yet. Please call or email us and we’ll be happy to help.');
         return;
       }
-      // Sending logic is added in phase 4.
+      sendEnquiry(form, endpoint);
     });
 
     // Clear a field's error as soon as it's corrected.
