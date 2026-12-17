@@ -40,6 +40,7 @@
   --text-muted:  #56677B;  /* small secondary text, incl. on tinted backgrounds */
   --teal-text:   #066B64;  /* small teal text and links (4.5:1+ on white AND on the tinted backgrounds) */
   --border-input: #74859A; /* form field borders (3:1+ on white) */
+  --star:        #B45309;  /* review stars (3:1+ on white and paper; the rating is also given as text) */
   --teal-hover:  #066B64;  /* hover for #087F76 buttons */
 
   /* Backgrounds */

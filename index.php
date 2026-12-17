@@ -150,17 +150,7 @@ require SITE_ROOT . '/includes/header.php';
       <p class="eyebrow">Google reviews</p>
       <h2 id="reviews-heading">What our clients <span class="accent">say.</span></h2>
     </div>
-    <!-- PHASE 5: real Google reviews load here (only after cookie consent). Never add sample reviews. -->
-    <div class="reviews" data-endpoint="<?= e($site['reviews_endpoint']) ?>">
-      <div class="reviews-fallback">
-        <p>Read what our clients say about us on our Google Business Profile.</p>
-        <?php if (!is_placeholder($site['google_profile_url'])): ?>
-          <a class="btn btn-outline" href="<?= e($site['google_profile_url']) ?>" target="_blank" rel="noopener">Read our reviews on Google<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <?php else: ?>
-          <p><span class="placeholder">[GOOGLE PROFILE LINK]</span></p>
-        <?php endif; ?>
-      </div>
-    </div>
+    <?php require SITE_ROOT . '/includes/reviews.php'; ?>
   </div>
 </section>
 

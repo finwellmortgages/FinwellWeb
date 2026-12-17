@@ -1,4 +1,4 @@
-# Connecting the appointment form (Supabase + Resend)
+# Supabase setup: appointment form and Google reviews
 
 The form on the Home and Contact pages sends enquiries to the Supabase Edge Function
 `submit-enquiry`. It saves each enquiry to `public.enquiries`, then emails the owner
@@ -162,4 +162,72 @@ order by created_at desc;
 
 Code: `supabase/functions/submit-enquiry/`. To change wording, the phone number or the
 response time, edit `settings.ts` and `emails.ts`, then deploy again.
-Tests: `deno test supabase/functions/submit-enquiry/` (uses fake endpoints and no real keys).
+Tests: `deno test supabase/functions/` (uses fake endpoints and no real keys).
+
+---
+
+# Google reviews (`google-reviews` function)
+
+The Home page shows your Google rating and up to 5 reviews, exactly as Google provides
+them. Until this is set up, or whenever Google can't be reached, the page shows a
+"Read our reviews on Google" link instead. Made-up reviews are never shown.
+
+## 7. Set it up
+
+1. **Google profile link (do this first, even without the API).** In `includes/config.php`,
+   set `google_profile_url` to the link Google gives you for your reviews. To find it, go to your
+   Business Profile → **Read reviews** or **Ask for reviews**, and copy the link.
+2. **Find your Place ID.** Search for your business in Google's Place ID Finder:
+   https://developers.google.com/maps/documentation/places/web-service/place-id
+   The ID starts with `ChIJ...`. It isn't secret, but it's kept with the other settings.
+3. **Create the API key in Google Cloud Console:**
+   - Create a project (or use an existing one) and turn on billing.
+   - Go to APIs & Services → Library and enable **Places API (New)**.
+   - Go to APIs & Services → Credentials → **Create credentials → API key**.
+   - Edit the key. Under **API restrictions**, choose **Restrict key** and tick only
+     **Places API (New)**. Leave application restrictions as **None**: the key is
+     only ever used on Supabase's servers, which have no fixed IP address.
+   - **Recommended:** go to APIs & Services → Places API (New) → Quotas and set a low daily cap,
+     for example 300 requests a day. Then go to Billing → Budgets & alerts and add a budget alert.
+4. **Set the secrets and deploy:**
+   ```
+   supabase secrets set GOOGLE_PLACES_API_KEY=your_google_key_here
+   supabase secrets set GOOGLE_PLACE_ID=your_place_id_here
+   supabase functions deploy google-reviews --no-verify-jwt
+   ```
+5. **Connect the website.** In `includes/config.php`, set:
+   ```php
+   'reviews_endpoint' => 'https://[PROJECT-REF].supabase.co/functions/v1/google-reviews',
+   ```
+6. **Check it.** Load the Home page and scroll to "What our clients say". You should see your
+   rating, the reviews, and the line "Reviews from Google Maps".
+
+## Costs
+
+Asking Google for reviews is billed as **Place Details Enterprise + Atmosphere**. Check the
+current prices and free monthly allowance on Google's pricing page. To keep the
+number of calls down:
+- the function only calls Google when someone scrolls near the reviews section;
+- it keeps the answer for 15 minutes (`CACHE_SECONDS` in `handler.ts`), so a busy page makes
+  at most about 4 calls an hour for each running copy of the function;
+- the daily quota cap in step 3 is a hard limit. If it's reached, visitors see the Google link.
+
+## What Google requires (and how the site meets it)
+
+| Requirement | How it's done |
+|---|---|
+| Google Maps attribution | "Reviews from **Google Maps**" is shown under the reviews, as text on one line. |
+| Credit the author | Each review shows the author's name and photo, with a link to their Google profile. |
+| Link to the source | Each review has a "View on Google Maps" link. |
+| Explain ordering and filtering | "Up to 5 reviews, shown in the order Google provides (most relevant first). We don’t choose, edit or filter them." |
+| Mark translations | "Translated by Google", with a "Show original" button. |
+| Recommended: report link and trust notice | A "Report review" link on each review, and "Reviews aren’t verified by Google, but Google checks for and removes fake content when it’s identified." |
+| Don't store reviews | Nothing is saved. The answer is kept in memory for 15 minutes only. |
+
+Before going live, check Google Maps Platform's terms for any limit on short-term caching.
+If needed, lower `CACHE_SECONDS`.
+
+Privacy: reviewers' profile photos load from Google's servers (`googleusercontent.com`).
+The Privacy Policy (phase 6) will mention this. No cookies are set.
+
+Code: `supabase/functions/google-reviews/`, `includes/reviews.php` and `js/reviews.js`.

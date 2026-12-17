@@ -44,7 +44,9 @@ $site = [
     // 'https://[PROJECT-REF].supabase.co/functions/v1/submit-enquiry'. Empty = form shows "not connected yet".
     // See docs/supabase-setup.md.
     'enquiry_endpoint' => '',
-    // Reviews: the google-reviews Edge Function URL (set up in phase 5).
+    // Reviews: the google-reviews Edge Function URL, e.g.
+    // 'https://[PROJECT-REF].supabase.co/functions/v1/google-reviews'. Empty = "Read our reviews on Google" link only.
+    // See docs/supabase-setup.md (section 7).
     'reviews_endpoint' => '',
 ];
 

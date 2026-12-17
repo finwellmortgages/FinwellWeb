@@ -3,3 +3,6 @@
 # Protection comes from CORS, server-side validation, the honeypot and rate limiting.
 [functions.submit-enquiry]
 verify_jwt = false
+
+[functions.google-reviews]
+verify_jwt = false

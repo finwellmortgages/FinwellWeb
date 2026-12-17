@@ -14,12 +14,8 @@ export const CONTACT_PHONE = "[PHONE]";
 export const RESPONSE_TIME = "[RESPONSE TIME – e.g. within one working day]";
 export const WEBSITE_URL = "https://www.finwellmortgages.co.uk";
 
-/** Default allowed origins (CORS). Override with the ALLOWED_ORIGINS secret (comma-separated). */
-export const DEFAULT_ALLOWED_ORIGINS = [
-  "https://finwellmortgages.co.uk",
-  "https://www.finwellmortgages.co.uk",
-  "http://localhost:8000",
-];
+/** Default allowed origins (CORS) live in ../_shared/cors.ts. Override with the ALLOWED_ORIGINS secret. */
+export { DEFAULT_ALLOWED_ORIGINS } from "../_shared/cors.ts";
 
 /** Rate limit: no more than this many enquiries from the same email or IP in the window. */
 export const RATE_LIMIT_MAX = 3;
