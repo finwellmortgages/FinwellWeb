@@ -1,174 +1,45 @@
 <?php
-// Finwell Mortgages — Coming Soon page
-// Update these details before publishing.
-$brandName = 'Finwell';
-$contactEmail = 'YOUR-EMAIL@example.com';
-$contactPhone = 'YOUR-PHONE-NUMBER';
+/*
+ * HOME PAGE
+ * COMPLIANCE: The content of this page must be approved by Winstree Financial
+ * Services' compliance team before going live.
+ */
+require __DIR__ . '/includes/bootstrap.php';
+
+$page = [
+    'title'       => 'Mortgage & Protection Adviser in ' . $site['area'] . ' | Finwell Mortgages',
+    'description' => 'Plain-English mortgage and protection advice from Finwell Mortgages in ' . $site['area'] . ', helping first-time buyers, home movers, landlords and business owners across the UK.',
+    'path'        => '/',
+    'body_class'  => 'page-home',
+];
+
+$steps = [
+    ['title' => 'Free chat',                      'text' => 'We start with a no-obligation conversation about your plans, your circumstances and what matters to you.'],
+    ['title' => 'We search the market',           'text' => 'We research suitable options from the lenders and providers available to us, based on what you’ve told us.'],
+    ['title' => 'Recommendation & application',   'text' => 'We explain our recommendation in plain English, then help you with the application and paperwork.'],
+    ['title' => 'Completion and aftercare',       'text' => 'We keep you updated through to completion, and stay in touch to review your mortgage and cover in future.'],
+];
+
+require SITE_ROOT . '/includes/header.php';
 ?>
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#092b55">
-  <meta name="description" content="Finwell Mortgages — straightforward mortgage guidance. Our new website is coming soon.">
-  <title>Coming Soon | Finwell Mortgages</title>
-  <style>
-    :root {
-      --navy: #092b55;
-      --navy-deep: #061d3b;
-      --teal: #08a995;
-      --ink: #18324f;
-      --muted: #66788d;
-      --paper: #f5f9fc;
-      --white: #ffffff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 85% 15%, rgba(8,169,149,.12), transparent 28rem),
-        linear-gradient(135deg, #f8fbfd 0%, #edf4f8 100%);
-      display: flex;
-      flex-direction: column;
-    }
-    .topbar {
-      width: min(1120px, calc(100% - 48px));
-      margin: 0 auto;
-      padding: 28px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); }
-    .brand-mark {
-      width: 46px; height: 42px; display: block; flex: 0 0 auto;
-    }
-    .brand-name { font-size: 25px; line-height: 1; font-weight: 800; letter-spacing: -1.1px; }
-    .brand-name span { color: var(--teal); }
-    .brand-sub { display: block; margin-top: 5px; font-size: 9px; letter-spacing: 3.1px; font-weight: 700; color: #6c7d8f; }
-    .top-note { color: var(--muted); font-size: 13px; }
-    main {
-      width: min(1120px, calc(100% - 48px));
-      margin: auto;
-      padding: 54px 0 80px;
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      align-items: center;
-      gap: 54px;
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px;
-      color: #087f76; background: rgba(8,169,149,.10);
-      border: 1px solid rgba(8,169,149,.18);
-      border-radius: 999px; padding: 9px 14px;
-      font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
-    }
-    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(8,169,149,.12); }
-    h1 {
-      color: var(--navy-deep); font-size: clamp(44px, 6vw, 70px);
-      line-height: 1.02; letter-spacing: -3.5px; margin: 25px 0 20px;
-      max-width: 650px;
-    }
-    h1 span { color: var(--teal); }
-    .intro { max-width: 550px; color: var(--muted); font-size: 18px; line-height: 1.75; margin: 0 0 30px; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-    .button {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 49px; padding: 0 21px; border-radius: 9px;
-      background: var(--navy); color: white; text-decoration: none;
-      font-weight: 700; font-size: 14px; box-shadow: 0 10px 24px rgba(9,43,85,.16);
-      transition: transform .18s ease, background .18s ease;
-    }
-    .button:hover { background: #0d3c70; transform: translateY(-2px); }
-    .small-note { color: #8190a0; font-size: 12px; margin-top: 19px; }
-    .visual {
-      position: relative; min-height: 390px; display: grid; place-items: center;
-    }
-    .visual-card {
-      width: min(100%, 440px); aspect-ratio: 1 / .92; position: relative;
-      border-radius: 30px; background: linear-gradient(145deg, #0a3568, #071f42);
-      box-shadow: 0 30px 70px rgba(7,31,66,.20); overflow: hidden;
-      display: grid; place-items: center;
-    }
-    .visual-card:before, .visual-card:after {
-      content: ""; position: absolute; border: 1px solid rgba(255,255,255,.12); border-radius: 50%;
-      width: 370px; height: 370px;
-    }
-    .visual-card:after { width: 500px; height: 500px; }
-    .house { width: 74%; max-width: 310px; position: relative; z-index: 1; }
-    .floating {
-      position: absolute; z-index: 2; background: white; border-radius: 14px;
-      padding: 14px 17px; box-shadow: 0 12px 30px rgba(6,29,59,.14);
-      color: var(--navy); font-size: 12px; font-weight: 750;
-    }
-    .floating.one { left: -12px; top: 52px; }
-    .floating.two { right: -12px; bottom: 55px; }
-    .floating span { display: block; color: var(--muted); font-weight: 500; margin-top: 4px; font-size: 11px; }
-    footer {
-      width: min(1120px, calc(100% - 48px)); margin: 0 auto;
-      border-top: 1px solid rgba(9,43,85,.10); padding: 19px 0 25px;
-      display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      color: #8794a2; font-size: 11px;
-    }
-    @media (max-width: 760px) {
-      .topbar { width: min(100% - 36px, 560px); padding: 22px 0; }
-      .top-note { display: none; }
-      main { width: min(100% - 36px, 560px); padding: 40px 0 54px; grid-template-columns: 1fr; gap: 35px; }
-      h1 { letter-spacing: -2.5px; }
-      .intro { font-size: 16px; }
-      .visual { min-height: 300px; }
-      .visual-card { width: min(88%, 390px); }
-      .floating.one { left: 0; }
-      .floating.two { right: 0; }
-      footer { width: min(100% - 36px, 560px); }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Finwell Mortgages home">
-      <svg class="brand-mark" viewBox="0 0 64 56" fill="none" aria-hidden="true">
-        <path d="M5 29 31.5 7 58 29" stroke="#092b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M14 27v22h35V27" stroke="#08a995" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M27 49V34h10v15" stroke="#08a995" stroke-width="4" stroke-linejoin="round"/>
-      </svg>
-      <span>
-        <span class="brand-name">Fin<span>well</span></span>
-        <span class="brand-sub">MORTGAGES</span>
-      </span>
-    </a>
-    <div class="top-note">A clearer path to your next home</div>
-  </header>
 
-  <main>
-    <section>
-      <div class="eyebrow"><span class="pulse"></span> Website launching today</div>
-      <h1>Good things are <span>coming home.</span></h1>
-      <p class="intro">
-        We’re building a fresh online home for Finwell Mortgages.
-        Soon, you’ll be able to find out more about our mortgage services
-        and how we can help you take your next step with confidence.
-      </p>
-      <div class="actions">
-        <?php if ($contactEmail !== 'YOUR-EMAIL@example.com'): ?>
-          <a class="button" href="mailto:<?= htmlspecialchars($contactEmail, ENT_QUOTES, 'UTF-8') ?>">Email our team</a>
-        <?php endif; ?>
-        <?php if ($contactPhone !== 'YOUR-PHONE-NUMBER'): ?>
-          <a class="button" href="tel:<?= htmlspecialchars(preg_replace('/[^0-9+]/', '', $contactPhone), ENT_QUOTES, 'UTF-8') ?>">Call us</a>
-        <?php endif; ?>
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="badge"><span class="pulse" aria-hidden="true"></span> Mortgage &amp; protection advice</p>
+      <h1 id="hero-heading">A clearer path to <span class="accent">your next home.</span></h1>
+      <p class="lead">Friendly, plain-English advice for first-time buyers, home movers, landlords and business owners – from your first question to the day you get the keys, and beyond.</p>
+      <div class="button-row">
+        <a class="btn btn-primary btn-lg" href="#appointment">Book an appointment</a>
+        <a class="btn btn-outline btn-lg" href="#calculators">Try our calculators</a>
       </div>
-      <p class="small-note">In the meantime, please check back soon for updates.</p>
-    </section>
+      <p class="hero-note">Based in <?= text_or_placeholder($site['area'], '[TOWN / AREA]') ?>, helping clients across the UK.</p>
+    </div>
 
-    <section class="visual" aria-label="Finwell Mortgages illustration">
-      <div class="floating one">A home for your plans<span>Mortgage guidance, made clearer</span></div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="floating floating-one">A home for your plans<span>Mortgage guidance, made clearer</span></div>
       <div class="visual-card">
-        <svg class="house" viewBox="0 0 360 300" fill="none" aria-hidden="true">
+        <svg class="house" viewBox="0 0 360 300" fill="none" focusable="false">
           <path d="M38 142 180 28l142 114" stroke="#12C6AD" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M75 132v132h210V132" stroke="white" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M145 264v-91h70v91" stroke="#12C6AD" stroke-width="12" stroke-linejoin="round"/>
@@ -177,13 +48,146 @@ $contactPhone = 'YOUR-PHONE-NUMBER';
           <path d="M235 226h23" stroke="white" stroke-width="8" stroke-linecap="round"/>
         </svg>
       </div>
-      <div class="floating two">Your next chapter<span>Starts with a conversation</span></div>
-    </section>
-  </main>
+      <div class="floating floating-two">Your next chapter<span>Starts with a conversation</span></div>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <span>© <?= date('Y') ?> <?= htmlspecialchars($brandName, ENT_QUOTES, 'UTF-8') ?> Mortgages. All rights reserved.</span>
-    <span>Mortgage website coming soon</span>
-  </footer>
-</body>
-</html>
+<section class="section" id="services" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Our services</p>
+      <h2 id="services-heading">Advice for every step <span class="accent">of your journey.</span></h2>
+      <p class="section-intro">Whether you’re buying your first home, moving, remortgaging or protecting your family and business, we’ll explain your options clearly so you can decide what’s right for you.</p>
+    </div>
+
+    <?php foreach ($services as $key => $group): ?>
+      <div class="service-group">
+        <div class="service-group-head">
+          <h3><?= e($group['title']) ?></h3>
+          <a class="text-link" href="<?= e($group['url']) ?>">All <?= e(strtolower($group['title'])) ?> services<span aria-hidden="true"> →</span></a>
+        </div>
+        <ul class="card-grid">
+          <?php foreach ($group['items'] as $item): ?>
+            <li class="card service-card">
+              <span class="card-icon card-icon-<?= e($key) ?>" aria-hidden="true">
+                <?php if ($key === 'mortgages'): ?>
+                  <svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M3 11 12 4l9 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v10h12V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <?php else: ?>
+                  <svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <?php endif; ?>
+              </span>
+              <h4 class="card-title"><a class="card-link" href="<?= e($item['url']) ?>"><?= e($item['title']) ?></a></h4>
+              <p><?= e($item['summary']) ?></p>
+              <span class="card-more" aria-hidden="true">Find out more →</span>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+    <?php endforeach; ?>
+  </div>
+</section>
+
+<section class="section section-tint" id="how-it-works" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-heading">Four simple steps, <span class="accent">explained as we go.</span></h2>
+    </div>
+    <ol class="steps">
+      <?php foreach ($steps as $i => $step): ?>
+        <li class="step">
+          <span class="step-number" aria-hidden="true"><?= $i + 1 ?></span>
+          <h3><?= e($step['title']) ?></h3>
+          <p><?= e($step['text']) ?></p>
+        </li>
+      <?php endforeach; ?>
+    </ol>
+    <p class="fee-note"><strong>Fees:</strong> <?= text_or_placeholder($site['fee_wording'], '[FEE WORDING]') ?></p>
+  </div>
+</section>
+
+<section class="section" id="calculators" aria-labelledby="calculators-heading">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Mortgage calculators</p>
+      <h2 id="calculators-heading">Get a feel for <span class="accent">the numbers.</span></h2>
+      <p class="section-intro">Quick estimates to help you plan. We’ll go through your real figures with you when we talk.</p>
+    </div>
+    <!-- PHASE 3: replace these cards with the tabbed calculators. -->
+    <ul class="card-grid card-grid-3">
+      <?php foreach ($calculators as $calc): ?>
+        <li class="card calc-card">
+          <h3 class="card-title"><a class="card-link" href="<?= e($calc['url']) ?>"><?= e($calc['title']) ?> calculator</a></h3>
+          <p><?= e($calc['summary']) ?></p>
+          <span class="card-more" aria-hidden="true">Open calculator →</span>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+    <p class="disclaimer">These calculators are for illustration only and are not a mortgage offer or advice. Results depend on your circumstances and lender criteria.</p>
+  </div>
+</section>
+
+<section class="section section-tint" id="adviser" aria-labelledby="adviser-heading">
+  <div class="container adviser-grid">
+    <div class="adviser-photo">
+      <!-- Replace with: <img src="/assets/img/vijay.jpg" alt="Premananth (Vijay) Vijayakumar, Mortgage & Protection Adviser" width="480" height="560"> -->
+      <div class="photo-placeholder" role="img" aria-label="Photo of Vijay to be added">
+        <?= logo_mark('photo-placeholder-mark') ?>
+        <span class="placeholder">[ADVISER PHOTO]</span>
+      </div>
+    </div>
+    <div class="adviser-copy">
+      <p class="eyebrow">Meet your adviser</p>
+      <h2 id="adviser-heading">Hello, I’m <span class="accent">Vijay.</span></h2>
+      <p class="adviser-role"><?= e($site['adviser_name']) ?> · <?= e($site['adviser_role']) ?></p>
+      <p>Buying a home or protecting your family are big decisions, and the process can feel complicated. My job is to make it clearer. I’ll take the time to understand your situation, explain your options in plain English, and keep you updated at every stage – with no pressure and no jargon.</p>
+      <p><span class="placeholder">[ADD A SHORT PERSONAL BIO – e.g. your background and why you became an adviser]</span></p>
+      <div class="button-row">
+        <a class="btn btn-primary" href="#appointment">Book an appointment</a>
+        <a class="btn btn-outline" href="/about/">More about us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews" aria-labelledby="reviews-heading">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Google reviews</p>
+      <h2 id="reviews-heading">What our clients <span class="accent">say.</span></h2>
+    </div>
+    <!-- PHASE 5: real Google reviews load here (only after cookie consent). Never add sample reviews. -->
+    <div class="reviews" data-endpoint="<?= e($site['reviews_endpoint']) ?>">
+      <div class="reviews-fallback">
+        <p>Read what our clients say about us on our Google Business Profile.</p>
+        <?php if (!is_placeholder($site['google_profile_url'])): ?>
+          <a class="btn btn-outline" href="<?= e($site['google_profile_url']) ?>" target="_blank" rel="noopener">Read our reviews on Google<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <?php else: ?>
+          <p><span class="placeholder">[GOOGLE PROFILE LINK]</span></p>
+        <?php endif; ?>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint" id="appointment" aria-labelledby="appointment-heading" tabindex="-1">
+  <div class="container appointment-grid">
+    <div class="appointment-copy">
+      <p class="eyebrow">Book an appointment</p>
+      <h2 id="appointment-heading">Let’s talk about <span class="accent">your plans.</span></h2>
+      <p>Tell us a little about what you’re looking for and when suits you, and we’ll be in touch to arrange a time. Your first conversation is free and there’s no obligation.</p>
+      <ul class="contact-list">
+        <li><?= contact_link('phone') ?></li>
+        <li><?= contact_link('email') ?></li>
+        <li><?= contact_link('whatsapp') ?></li>
+        <li class="contact-hours">Office hours: <?= text_or_placeholder($site['hours'], '[HOURS]') ?></li>
+      </ul>
+    </div>
+    <div class="form-card">
+      <?php $form_id = 'home-appointment'; require SITE_ROOT . '/includes/appointment-form.php'; ?>
+    </div>
+  </div>
+</section>
+
+<?php require SITE_ROOT . '/includes/footer.php'; ?>

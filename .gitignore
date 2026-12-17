@@ -1,0 +1,15 @@
+# Secrets – never commit these
+.env
+.env.*
+!.env.example
+
+# Supabase CLI local files
+supabase/.temp
+supabase/.branches
+
+# Editor / OS clutter
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
