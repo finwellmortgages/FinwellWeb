@@ -10,6 +10,8 @@ $page = array_merge([
     'og_image'    => '/assets/img/og-image.png',
     'body_class'  => '',
     'head_extra'  => '',   // extra tags for <head>, e.g. calculator scripts
+    'noindex'     => false, // true = ask search engines not to list this page (e.g. 404)
+    'schema'      => [],    // schema.org data (arrays) printed as JSON-LD
 ], $page ?? []);
 $canonical = absolute_url($page['path']);
 ?>
@@ -21,7 +23,11 @@ $canonical = absolute_url($page['path']);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($page['title']) ?></title>
   <meta name="description" content="<?= e($page['description']) ?>">
+  <?php if ($page['noindex']): ?>
+  <meta name="robots" content="noindex">
+  <?php else: ?>
   <link rel="canonical" href="<?= e($canonical) ?>">
+  <?php endif; ?>
   <meta name="theme-color" content="#092B55">
 
   <meta property="og:type" content="website">
@@ -43,11 +49,14 @@ $canonical = absolute_url($page['path']);
   <link rel="stylesheet" href="<?= e(asset('css/brand.css')) ?>">
   <link rel="stylesheet" href="<?= e(asset('css/site.css')) ?>">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script src="<?= e(asset('js/consent.js')) ?>" defer></script>
   <script src="<?= e(asset('js/site.js')) ?>" defer></script>
   <?= $page['head_extra'] ?>
+  <?php foreach ($page['schema'] as $schema) { echo json_ld($schema), "\n"; } ?>
 </head>
 <body class="<?= e($page['body_class']) ?>">
   <a class="skip-link" href="#main">Skip to main content</a>
+  <?php require SITE_ROOT . '/includes/cookie-banner.php'; ?>
 
   <div class="topbar">
     <div class="container topbar-inner">

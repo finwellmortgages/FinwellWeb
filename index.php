@@ -13,6 +13,11 @@ $page = [
     'path'        => '/',
     'body_class'  => 'page-home',
     'head_extra'  => calculator_scripts(),
+    'schema'      => [
+        business_schema(),
+        ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => $site['name'], 'url' => absolute_url('/'),
+         'publisher' => ['@id' => absolute_url('/') . '#business']],
+    ],
 ];
 
 $steps = [

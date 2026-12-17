@@ -128,3 +128,79 @@ function logo()
     return logo_mark()
         . '<span class="brand-text"><span class="brand-name">Fin<span>well</span></span><span class="brand-sub">MORTGAGES</span></span>';
 }
+
+/** A placeholder marker for template text, e.g. ph('ICO NUMBER') → highlighted "[ICO NUMBER]". */
+function ph($label)
+{
+    return '<span class="placeholder">[' . e($label) . ']</span>';
+}
+
+/**
+ * Hero for simple inner pages (About, Contact, legal).
+ * $crumbs: [['Home', '/'], ['Legal', null], ['Privacy Policy', null]] – the last one is the current page.
+ */
+function page_hero($crumbs, $eyebrow, $h1_main, $h1_accent = '', $lead = '')
+{
+    ob_start(); ?>
+<section class="page-hero page-hero-compact" aria-labelledby="page-heading">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <?php $last = count($crumbs) - 1; foreach ($crumbs as $i => $crumb): ?>
+          <li><?php if ($i === $last): ?><span aria-current="page"><?= e($crumb[0]) ?></span><?php elseif (!empty($crumb[1])): ?><a href="<?= e($crumb[1]) ?>"><?= e($crumb[0]) ?></a><?php else: ?><?= e($crumb[0]) ?><?php endif; ?></li>
+        <?php endforeach; ?>
+      </ol>
+    </nav>
+    <div class="overview-intro">
+      <?php if ($eyebrow !== ''): ?><p class="eyebrow"><?= e($eyebrow) ?></p><?php endif; ?>
+      <h1 id="page-heading"><?= e($h1_main) ?><?php if ($h1_accent !== ''): ?> <span class="accent"><?= e($h1_accent) ?></span><?php endif; ?></h1>
+      <?php if ($lead !== ''): ?><p class="lead"><?= $lead ?></p><?php endif; ?>
+    </div>
+  </div>
+</section>
+<?php
+    return ob_get_clean();
+}
+
+/** schema.org data for the business. Only includes details that have been confirmed (no placeholders). */
+function business_schema()
+{
+    global $site;
+    $data = [
+        '@context'    => 'https://schema.org',
+        '@type'       => 'FinancialService',
+        '@id'         => absolute_url('/') . '#business',
+        'name'        => $site['name'],
+        'url'         => absolute_url('/'),
+        'logo'        => absolute_url('/assets/img/apple-touch-icon.png'),
+        'image'       => absolute_url('/assets/img/og-image.png'),
+        'description' => $site['description'],
+        'slogan'      => $site['tagline'],
+        'areaServed'  => [['@type' => 'Country', 'name' => 'United Kingdom']],
+        'employee'    => ['@type' => 'Person', 'name' => $site['adviser_name'], 'jobTitle' => $site['adviser_role']],
+    ];
+    if (!is_placeholder($site['area'])) {
+        array_unshift($data['areaServed'], ['@type' => 'Place', 'name' => $site['area']]);
+    }
+    if ($site['phone_e164'] !== '') {
+        $data['telephone'] = $site['phone_e164'];
+    }
+    if (!is_placeholder($site['email'])) {
+        $data['email'] = $site['email'];
+    }
+    $same_as = array_values(array_filter(array_merge(array_values($site['social']), [$site['google_profile_url']]), function ($url) {
+        return !is_placeholder($url);
+    }));
+    if ($same_as) {
+        $data['sameAs'] = $same_as;
+    }
+    return $data;
+}
+
+/** Print schema.org data safely inside a <script> tag. */
+function json_ld($data)
+{
+    return '<script type="application/ld+json">'
+        . json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_PRETTY_PRINT)
+        . '</script>';
+}

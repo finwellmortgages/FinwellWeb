@@ -1,0 +1,52 @@
+# Finwell Mortgages – web server settings (Apache / LiteSpeed, e.g. Hostinger).
+# Not used by the local PHP test server.
+
+Options -Indexes
+DirectoryIndex index.php index.html
+ErrorDocument 404 /404.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS and the www address. Turn on ONLY once the SSL certificate is active
+  # and the domain points at Hostinger (remove the # from the three lines below).
+  # RewriteCond %{HTTPS} off [OR]
+  # RewriteCond %{HTTP_HOST} !^www\. [NC]
+  # RewriteRule ^ https://www.finwellmortgages.co.uk%{REQUEST_URI} [L,R=301]
+
+  # Hidden files and folders (e.g. .git, .env) are never served. .well-known is needed for SSL.
+  RewriteRule "(^|/)\.(?!well-known/)" - [R=404,L]
+
+  # Sitemap
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
+# Source and documentation files are not part of the website.
+<FilesMatch "\.(md|ts|toml|sql|log|lock|example|ini|sh|bak)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # Once HTTPS is working everywhere, also turn on HSTS:
+  # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # CSS and JS links include a version number (?v=...), so they can be cached for a long time.
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/xml text/plain
+</IfModule>

@@ -227,7 +227,9 @@ number of calls down:
 Before going live, check Google Maps Platform's terms for any limit on short-term caching.
 If needed, lower `CACHE_SECONDS`.
 
-Privacy: reviewers' profile photos load from Google's servers (`googleusercontent.com`).
-The Privacy Policy (phase 6) will mention this. No cookies are set.
+Privacy and consent: reviews only load after the visitor allows "Google reviews" in the cookie
+banner, or presses "Show Google reviews" in the reviews section. Until then, the Google
+link is shown and nothing is requested. Reviewers' profile photos load from Google's servers
+(`googleusercontent.com`). The Privacy and Cookie Policies cover this (`js/consent.js`).
 
 Code: `supabase/functions/google-reviews/`, `includes/reviews.php` and `js/reviews.js`.

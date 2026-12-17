@@ -86,6 +86,7 @@ $active_social = array_filter($site['social']);
         <?php foreach ($legal_pages as $legal): ?>
           <li><a href="<?= e($legal['url']) ?>"><?= e($legal['title']) ?></a></li>
         <?php endforeach; ?>
+        <li class="js-only"><button class="link-button footer-link-button" type="button" data-cookie-settings>Cookie settings</button></li>
       </ul>
       <p>&copy; <?= date('Y') ?> Finwell Mortgages. All rights reserved.</p>
     </div>

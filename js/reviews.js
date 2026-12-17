@@ -2,6 +2,7 @@
  * FINWELL MORTGAGES – GOOGLE REVIEWS
  * Loads the rating and up to 5 reviews from the google-reviews Edge Function and
  * shows them exactly as Google provides them, with Google Maps and author attribution.
+ * Nothing is requested until the visitor allows "Google reviews" (js/consent.js).
  * If anything goes wrong, the "Read our reviews on Google" link stays in place.
  * Everything from Google is inserted as text (never as HTML).
  */
@@ -190,14 +191,49 @@
       .catch(function () { clearTimeout(timer); /* keep the fallback link */ });
   }
 
+  function hasConsent() {
+    return !!(window.FinwellConsent && window.FinwellConsent.get('reviews'));
+  }
+
+  function loadWhenNear(container) {
+    if (container.getAttribute('data-started')) return;
+    container.setAttribute('data-started', 'true');
+    var gate = container.querySelector('.reviews-consent');
+    if (gate) gate.remove();
+    if (!('IntersectionObserver' in window)) { load(container); return; }
+    // Only call Google when the section is close to being seen.
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { observer.disconnect(); load(container); }
+    }, { rootMargin: '400px 0px' });
+    observer.observe(container);
+  }
+
+  /** Without consent: keep the Google link and offer to show the reviews here. */
+  function addConsentGate(container) {
+    if (container.querySelector('.reviews-consent') || !window.FinwellConsent) return;
+    var gate = el('div', 'reviews-consent');
+    gate.appendChild(el('p', null, 'To see our Google reviews on this page, allow Google content. Google will receive your IP address and may use its own cookies.'));
+    var button = el('button', 'btn btn-outline', 'Show Google reviews');
+    button.type = 'button';
+    button.addEventListener('click', function () {
+      window.FinwellConsent.set({ reviews: true });
+      var heading = document.getElementById(container.getAttribute('data-heading') || '');
+      if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); }
+    });
+    gate.appendChild(button);
+    container.appendChild(gate);
+  }
+
   function start() {
-    Array.prototype.forEach.call(document.querySelectorAll('.reviews[data-endpoint]'), function (container) {
-      if (!('IntersectionObserver' in window)) { load(container); return; }
-      // Only call Google when the section is close to being seen.
-      var observer = new IntersectionObserver(function (entries) {
-        if (entries.some(function (e) { return e.isIntersecting; })) { observer.disconnect(); load(container); }
-      }, { rootMargin: '400px 0px' });
-      observer.observe(container);
+    var containers = Array.prototype.filter.call(document.querySelectorAll('.reviews[data-endpoint]'), function (c) {
+      return c.getAttribute('data-endpoint');
+    });
+    containers.forEach(function (container) {
+      if (hasConsent()) loadWhenNear(container);
+      else addConsentGate(container);
+    });
+    document.addEventListener('finwell:consent', function () {
+      if (hasConsent()) containers.forEach(loadWhenNear);
     });
   }
 

@@ -1,0 +1,5 @@
+# Finwell Mortgages
+User-agent: *
+Allow: /
+
+Sitemap: https://www.finwellmortgages.co.uk/sitemap.xml
