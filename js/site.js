@@ -184,7 +184,16 @@
     status.appendChild(p);
   }
 
+  // Pre-select the service when arriving from a service page (e.g. /contact/?service=remortgage).
+  var requestedService = null;
+  try { requestedService = new URLSearchParams(window.location.search).get('service'); } catch (e) { /* older browsers */ }
+
   Array.prototype.forEach.call(document.querySelectorAll('.appointment-form'), function (form) {
+    if (requestedService) {
+      var option = form.elements.service.querySelector('option[value="' + requestedService.replace(/[^a-z-]/g, '') + '"]');
+      if (option) form.elements.service.value = option.value;
+    }
+
     // Make sure radio buttons have ids so error links can focus them.
     var firstRadio = form.querySelector('input[name="contact_method"]');
     if (firstRadio && !firstRadio.id) firstRadio.id = form.id + '-method-phone';

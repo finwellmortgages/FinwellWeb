@@ -64,6 +64,22 @@ $regulatory = [
 ];
 
 /*
+ * PRODUCT RISK WARNINGS — reused word for word on the service pages.
+ * Must be approved by Winstree Financial Services' compliance team.
+ */
+$warnings = [
+    'repossession'   => $regulatory['risk_warning'],
+    'buy_to_let'     => 'The Financial Conduct Authority does not regulate most Buy to Let mortgages.',
+    'commercial'     => 'Commercial mortgages are not regulated by the Financial Conduct Authority.',
+    'second_charge'  => 'Think carefully before securing other debts against your home.',
+    'equity_release' => 'Equity release may involve a home reversion plan or lifetime mortgage which is secured against your property. To understand the features and risks, ask for a personalised illustration.',
+    'estate_benefits'=> 'Equity release will reduce the value of your estate and may affect your entitlement to means-tested benefits.',
+    'protection'     => 'The cover provided depends on the terms and conditions of your policy, including any exclusions.',
+    'no_cash_value'  => 'These policies have no cash-in value at any time. If you stop paying your premiums, your cover will end.',
+    'general_insurance' => 'Cover depends on the terms, conditions, limits and exclusions of your policy. Please read your policy documents carefully.',
+];
+
+/*
  * SERVICES — used by the menu, footer, home page cards and appointment form.
  * 'value' must match the allowed `service` values in the Supabase enquiries table.
  */
