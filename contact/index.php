@@ -40,7 +40,7 @@ require SITE_ROOT . '/includes/header.php';
         </div>
         <div>
           <dt>What happens next</dt>
-          <dd>We’ll contact you <?= ph('RESPONSE TIME – e.g. within one working day') ?> to arrange a time to talk.</dd>
+          <dd>We’ll contact you within one working day to arrange a time to talk.</dd>
         </div>
       </dl>
       <p class="contact-note">Please don’t send bank details, passwords or copies of documents through this form or by email. We’ll explain how to share documents safely when we speak.</p>
