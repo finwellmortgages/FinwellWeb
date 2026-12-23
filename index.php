@@ -129,18 +129,14 @@ require SITE_ROOT . '/includes/header.php';
 <section class="section section-tint" id="adviser" aria-labelledby="adviser-heading">
   <div class="container adviser-grid">
     <div class="adviser-photo">
-      <!-- Replace with: <img src="/assets/img/vijay.jpg" alt="Premananth (Vijay) Vijayakumar, Mortgage & Protection Adviser" width="480" height="560"> -->
-      <div class="photo-placeholder" role="img" aria-label="Photo of Vijay to be added">
-        <?= logo_mark('photo-placeholder-mark') ?>
-        <span class="placeholder">[ADVISER PHOTO]</span>
-      </div>
+      <img src="/assets/img/vijay.jpg" alt="Premananth (Vijay) Vijayakumar, Mortgage & Protection Adviser" width="360" height="360">
     </div>
     <div class="adviser-copy">
       <p class="eyebrow">Meet your adviser</p>
       <h2 id="adviser-heading">Hello, I’m <span class="accent">Vijay.</span></h2>
       <p class="adviser-role"><?= e($site['adviser_name']) ?> · <?= e($site['adviser_role']) ?></p>
       <p>Buying a home or protecting your family are big decisions, and the process can feel complicated. My job is to make it clearer. I’ll take the time to understand your situation, explain your options in plain English, and keep you updated at every stage – with no pressure and no jargon.</p>
-      <p><span class="placeholder">[ADD A SHORT PERSONAL BIO – e.g. your background and why you became an adviser]</span></p>
+      <p>I'm Vijay, a CeMAP-qualified mortgage and protection adviser at Finwell Mortgages. With a background managing projects in the financial sector, I bring an organised, detail-focused approach to every case. I help first-time buyers, home movers, remortgagers, landlords and business owners, with residential, buy-to-let, second charge, commercial and equity release mortgages. I also help protect what matters most with life insurance, critical illness cover and income protection. Every client's situation is different, and finding the right solution for each one is what I enjoy most.</p>      
       <div class="button-row">
         <a class="btn btn-primary" href="#appointment">Book an appointment</a>
         <a class="btn btn-outline" href="/about/">More about us</a>

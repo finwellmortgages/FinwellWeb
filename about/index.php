@@ -32,19 +32,14 @@ require SITE_ROOT . '/includes/header.php';
 <section class="section" id="adviser" aria-labelledby="adviser-heading">
   <div class="container adviser-grid">
     <div class="adviser-photo">
-      <!-- Replace with: <img src="/assets/img/vijay.jpg" alt="Premananth (Vijay) Vijayakumar, Mortgage & Protection Adviser" width="480" height="560"> -->
-      <div class="photo-placeholder" role="img" aria-label="Photo of Vijay to be added">
-        <?= logo_mark('photo-placeholder-mark') ?>
-        <span class="placeholder">[ADVISER PHOTO]</span>
-      </div>
+      <img src="/assets/img/vijay.jpg" alt="Premananth (Vijay) Vijayakumar, Mortgage & Protection Adviser" width="360" height="360">
     </div>
     <div class="adviser-copy">
       <p class="eyebrow">Meet your adviser</p>
       <h2 id="adviser-heading">Hello, I’m <span class="accent">Vijay.</span></h2>
       <p class="adviser-role"><?= e($site['adviser_name']) ?> · <?= e($site['adviser_role']) ?></p>
       <p>Buying a home or protecting your family are big decisions, and the process can feel complicated. My job is to make it clearer. I’ll take the time to understand your situation, explain your options in plain English, and keep you updated at every stage – with no pressure and no jargon.</p>
-      <p><?= ph('ADD A SHORT PERSONAL BIO – e.g. your background, why you became an adviser and what you enjoy about the job') ?></p>
-      <p><?= ph('QUALIFICATIONS – e.g. CeMAP, or remove this line') ?></p>
+      <p>I'm Vijay, a CeMAP-qualified mortgage and protection adviser at Finwell Mortgages. With a background managing projects in the financial sector, I bring an organised, detail-focused approach to every case. I help first-time buyers, home movers, remortgagers, landlords and business owners, with residential, buy-to-let, second charge, commercial and equity release mortgages. I also help protect what matters most with life insurance, critical illness cover and income protection. Every client's situation is different, and finding the right solution for each one is what I enjoy most.</p>      
       <div class="button-row">
         <a class="btn btn-primary" href="/contact/#appointment">Book an appointment</a>
       </div>
@@ -79,13 +74,21 @@ require SITE_ROOT . '/includes/header.php';
       <p>Finwell Mortgages is an appointed representative of Winstree Financial Services Ltd, an independent mortgage firm authorised and regulated by the Financial Conduct Authority (FCA register number 810624). This means Winstree is responsible for the advice we give you.</p>
       <p>You can check both Winstree and Vijay on the FCA’s register.</p>
       <p><a href="https://register.fca.org.uk/s/individual?id=003Sk00000l6yRXIAY" target="_blank" rel="noopener">View my FCA register entry<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-      <h3>The lenders and providers we use</h3>
-      <p><?= ph('RANGE OF SERVICE – confirm with Winstree, e.g. whether mortgage advice is from the whole of the market or a panel of lenders, and the range used for protection and general insurance') ?></p>
+      <h3>Mortgages: whole-of-market advice</h3>
+      <p>We search the whole of the mortgage market to find the deal that suits you best. We aren't tied to any single lender, so our recommendation is based only on your needs and circumstances.</p>
+      <p>We compare mortgages from high-street banks, building societies and specialist lenders, including many deals that are only available through a mortgage adviser. That means we can help with straightforward cases and with more complex ones, such as self-employed income, past credit problems, buy-to-let, second charge, commercial and later-life lending.</p>
+      <p>A small number of lenders only offer deals directly to customers. We'll always tell you if we think one of those may be worth considering.</p>
+      <h3>Protection: a range of carefully selected insurers</h3>
+      <p>For life insurance, critical illness cover and income protection, we recommend policies from a range of leading UK insurers. We compare cover, price, definitions and claims support across these providers to recommend the policy that fits your needs and budget.</p>
+      <p>We don't search the whole protection market, and we'll always tell you which insurers we've compared before you decide.</p>
+      <h3>General insurance: a range of providers</h3>
+      <p>For buildings and contents insurance and landlord insurance, we work with a range of insurers to find suitable cover for your home or rental property. We'll explain what's covered, any excesses and any important exclusions, so you know exactly what you're getting.</p>
       <h3>Fees</h3>
       <p><?= text_or_placeholder($site['fee_wording'], '[FEE WORDING]') ?></p>
       <p>Before we start work, we’ll give you our Terms of Business, which explain our service, how we’re paid and what to do if you’re unhappy.</p>
       <h3>Where we work</h3>
-      <p>We’re based in <?= text_or_placeholder($site['area'], '[TOWN / AREA]') ?> and help clients across the UK. <?= ph('HOW YOU MEET CLIENTS – e.g. by phone, video call or in person') ?></p>
+      <p>We’re based in <?= text_or_placeholder($site['area'], '[TOWN / AREA]') ?> and help clients across the UK. </p>
+      <p>We meet clients however suits them best: over the phone, by video call or in person at their home, workplace or another convenient location. Appointments are flexible, including evenings and weekends by arrangement. Documents can be shared securely, and we keep you updated at every stage. If you need extra support, or would like someone with you, just let us know.</p>
     </div>
   </div>
 </section>
