@@ -8,6 +8,41 @@ Do these steps yourself. Never paste real keys into the repo, into code or into 
 Wherever you see `your_..._here` or `[PROJECT-REF]`, use your own value.
 
 ---
+## 0. Create table
+
+```sql
+create table public.enquiries (
+  id              uuid primary key default gen_random_uuid(),
+  created_at      timestamptz not null default now(),
+  full_name       text not null check (char_length(full_name) between 2 and 120),
+  email           text not null,
+  phone           text,
+  service         text not null,
+  contact_method  text not null check (contact_method in ('phone','email','whatsapp')),
+  preferred_date  date,
+  preferred_time  text not null check (preferred_time in ('morning','afternoon','evening','any')),
+  message         text,
+  consent         boolean not null check (consent = true),
+  consent_text    text not null,
+  source_page     text,
+  user_agent      text,
+  ip_hash         text,
+  status          text not null default 'new'
+                  check (status in ('new','contacted','booked','closed','spam')),
+  email_sent      boolean not null default false,
+  notes           text
+);
+
+-- Row Level Security on, with no policies: the public can't read or write.
+-- Only the Edge Function, using the service role key, can access it.
+alter table public.enquiries enable row level security;
+revoke all on table public.enquiries from anon, authenticated;
+
+-- Speeds up the rate-limit check
+create index enquiries_email_created_idx   on public.enquiries (email, created_at desc);
+create index enquiries_ip_hash_created_idx on public.enquiries (ip_hash, created_at desc);
+
+```
 
 ## 1. Check the database (Supabase SQL Editor)
 

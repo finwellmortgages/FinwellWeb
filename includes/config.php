@@ -19,23 +19,23 @@ $site = [
     'adviser_role'  => 'Mortgage & Protection Adviser',
 
     // Phone as you want it shown, and in international format for tap-to-call (e.g. +447700900123).
-    'phone_display' => '[PHONE]',
-    'phone_e164'    => '',
-    'email'         => '[EMAIL]',
+    'phone_display' => '074666 01807',
+    'phone_e164'    => '+447466601807',
+    'email'         => 'vijay@finwellmortgages.co.uk',
     // WhatsApp number in international format without + or spaces (e.g. 447700900123).
-    'whatsapp'      => '',
-    'hours'         => '[HOURS]',
-    'area'          => '[TOWN / AREA]',
+    'whatsapp'      => '+447466601807',
+    'hours'         => '8:30am–6:00pm Mon–Fri, 9:00am–1:00pm Sat',
+    'area'          => 'Bexleyheath / London / Kent',
 
     // Fee wording shown on the site. Must match what you actually charge.
-    'fee_wording'   => '[FEE WORDING – e.g. "We may charge a fee for mortgage advice. The exact amount depends on your circumstances, and we will confirm it in writing before we start work."]',
+    'fee_wording'   => 'We may charge a fee for mortgage advice. The exact amount depends on your circumstances, and we will confirm it in writing before we start work.',
 
     // Link to your Google Business Profile reviews.
     'google_profile_url' => '',
 
     // Social links: leave blank to hide. Example: 'facebook' => 'https://www.facebook.com/...'
     'social' => [
-        'facebook'  => '',
+        'facebook'  => 'https://www.facebook.com/finwellmortgages/',
         'instagram' => '',
         'linkedin'  => '',
     ],
@@ -43,11 +43,11 @@ $site = [
     // Appointment form: the submit-enquiry Edge Function URL, e.g.
     // 'https://[PROJECT-REF].supabase.co/functions/v1/submit-enquiry'. Empty = form shows "not connected yet".
     // See docs/supabase-setup.md.
-    'enquiry_endpoint' => '',
+    'enquiry_endpoint' => 'https://ytuxvpmpvoburxotgvda.supabase.co/functions/v1/submit-enquiry',
     // Reviews: the google-reviews Edge Function URL, e.g.
     // 'https://[PROJECT-REF].supabase.co/functions/v1/google-reviews'. Empty = "Read our reviews on Google" link only.
     // See docs/supabase-setup.md (section 7).
-    'reviews_endpoint' => '',
+    'reviews_endpoint' => 'https://ytuxvpmpvoburxotgvda.supabase.co/functions/v1/google-reviews',
 ];
 
 // The consent wording is stored with each enquiry, so change it here only.
