@@ -10,8 +10,8 @@ export const BUSINESS_NAME = "Finwell Mortgages";
 export const ADVISER_NAME = "Vijay";
 
 /** Shown in the customer confirmation email. Replace the placeholders before going live. */
-export const CONTACT_PHONE = "[PHONE]";
-export const RESPONSE_TIME = "[RESPONSE TIME – e.g. within one working day]";
+export const CONTACT_PHONE = "07466601807";
+export const RESPONSE_TIME = "within one working day";
 export const WEBSITE_URL = "https://www.finwellmortgages.co.uk";
 
 /** Default allowed origins (CORS) live in ../_shared/cors.ts. Override with the ALLOWED_ORIGINS secret. */
