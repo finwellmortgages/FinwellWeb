@@ -3,7 +3,7 @@
  * LANDLORD INSURANCE (general insurance)
  * COMPLIANCE: The content of this page must be approved by Winstree Financial
  * Services' compliance team before going live.
- * CONFIRM: whether landlord insurance is arranged directly or referred to a partner.
+ * Arranged directly from the range of insurers we work with.
  */
 require __DIR__ . '/../../../includes/bootstrap.php';
 
@@ -23,7 +23,7 @@ $service = [
     'help'  => [
         ['Understand what you need', 'We talk through buildings cover, landlord’s contents, liability, loss of rent and legal expenses, so you know what each one does.'],
         ['Check your lender’s requirements', 'Most buy-to-let lenders require buildings insurance. We make sure your cover meets their conditions.'],
-        ['Arrange or refer', '[CONFIRM: describe whether we arrange this cover directly or introduce you to a partner, and who that partner is].'],
+        ['Arrange your cover', 'We arrange this cover directly from the range of service providers we work with.'],
         ['Review it each year', 'We remind you to check your cover still fits when your policy is due for renewal.'],
     ],
     'consider' => [
@@ -39,7 +39,7 @@ $service = [
         ['What is loss of rent cover?', 'It can pay the rent you lose if the property can’t be lived in after an insured event, such as a fire or flood.'],
     ],
     'warnings' => [$warnings['general_insurance']],
-    'note'     => '[CONFIRM: Do you arrange landlord insurance directly, or refer clients to a partner? If a partner, name them and explain how the referral works.]',
+    'note'     => '',
 ];
 
 require SITE_ROOT . '/includes/service-page.php';

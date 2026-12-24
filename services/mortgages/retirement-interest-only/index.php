@@ -40,8 +40,8 @@ $service = [
         ['What happens if I can’t keep up the payments?', 'Speak to your lender as soon as possible. If you can’t keep up the payments, your home may be repossessed.'],
         ['What happens if there are two of us?', 'With a joint mortgage, the loan is usually repaid when the last borrower dies or moves into long-term care.'],
     ],
-    'warnings' => [$warnings['equity_release'], $warnings['estate_benefits'], $warnings['repossession']],
-    'note'     => '[CONFIRM: Does Vijay advise on retirement interest-only mortgages directly, or refer clients to a specialist? Update this page to match.]',
+    'warnings' => [ $warnings['estate_benefits'], $warnings['repossession']],
+    'note'     => '',
 ];
 
 require SITE_ROOT . '/includes/service-page.php';

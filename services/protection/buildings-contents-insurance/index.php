@@ -3,7 +3,7 @@
  * BUILDINGS & CONTENTS INSURANCE (general insurance)
  * COMPLIANCE: The content of this page must be approved by Winstree Financial
  * Services' compliance team before going live.
- * CONFIRM: whether buildings & contents insurance is arranged directly or referred to a partner.
+ * Arranged directly from the range of insurers we work with.
  */
 require __DIR__ . '/../../../includes/bootstrap.php';
 
@@ -23,7 +23,7 @@ $service = [
     'help'  => [
         ['Work out the cover you need', 'We help you think about the rebuild cost of your home, the value of your belongings and any high-value items.'],
         ['Meet your lender’s requirements', 'We make sure buildings cover is in place from exchange of contracts, as most lenders require.'],
-        ['Arrange or refer', '[CONFIRM: describe whether we arrange this cover directly or introduce you to a partner, and who that partner is].'],
+        ['Arrange your cover', 'We arrange this cover directly from the range of service providers we work with.'],
         ['Review it each year', 'We remind you to check your cover still fits when your policy is due for renewal.'],
     ],
     'consider' => [
@@ -40,7 +40,7 @@ $service = [
         ['Is accidental damage included?', 'Not always. It’s often an optional extra, so check your policy.'],
     ],
     'warnings' => [$warnings['general_insurance']],
-    'note'     => '[CONFIRM: Do you arrange buildings and contents insurance directly, or refer clients to a partner? If a partner, name them and explain how the referral works.]',
+    'note'     => '',
 ];
 
 require SITE_ROOT . '/includes/service-page.php';

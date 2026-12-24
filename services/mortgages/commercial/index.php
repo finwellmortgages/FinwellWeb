@@ -3,7 +3,7 @@
  * COMMERCIAL MORTGAGES
  * COMPLIANCE: The content of this page must be approved by Winstree Financial
  * Services' compliance team before going live.
- * CONFIRM: whether commercial mortgages are arranged directly or referred to a specialist.
+ * Commercial mortgages are referred to a specialist, authorised colleague ('arranged' below).
  */
 require __DIR__ . '/../../../includes/bootstrap.php';
 
@@ -41,7 +41,8 @@ $service = [
         ['Are commercial mortgages regulated?', 'No. Commercial mortgages are not regulated by the Financial Conduct Authority.'],
     ],
     'warnings' => [$warnings['commercial'], $warnings['repossession']],
-    'note'     => '[CONFIRM: Does Vijay arrange commercial mortgages directly, or refer clients to a specialist? Update this page to match.]',
+    'arranged' => $specialist_referral,
+    'note'     => '',
 ];
 
 require SITE_ROOT . '/includes/service-page.php';

@@ -457,6 +457,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .risk-box p { margin: 0; font-size: .98rem; }
 .risk-box p + p { margin-top: 8px; }
 .service-note { margin: 28px 0 0; }
+.arranged-box {
+  margin-top: 16px; padding: 16px 20px; border-radius: var(--radius);
+  background: var(--teal-tint); border-left: 5px solid var(--teal-text); color: var(--ink);
+}
+.arranged-title { margin: 0 0 4px; font-size: 1rem; color: var(--navy); }
+.arranged-box p { margin: 0; }
 
 .help-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 .help-item { background: var(--white); border: 1px solid var(--navy-tint); border-radius: var(--radius-lg); padding: 26px 24px; box-shadow: var(--shadow-sm); }

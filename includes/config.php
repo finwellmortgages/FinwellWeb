@@ -83,6 +83,10 @@ $warnings = [
     'general_insurance' => 'Cover depends on the terms, conditions, limits and exclusions of your policy. Please read your policy documents carefully.',
 ];
 
+// "How this is arranged" wording for services referred to a specialist colleague
+// (commercial, second charge, equity release). Shown on those service pages.
+$specialist_referral = 'We arrange this through a trusted, authorised colleague who specialises in this area. We’ll make the introduction and stay in touch throughout.';
+
 /*
  * SERVICES — used by the menu, footer, home page cards and appointment form.
  * 'value' must match the allowed `service` values in the Supabase enquiries table.

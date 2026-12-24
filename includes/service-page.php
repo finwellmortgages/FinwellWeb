@@ -15,7 +15,8 @@
  *   consider   – list of balanced points to think about
  *   faqs       – list of [question, answer] (4–6)
  *   warnings   – risk warnings shown in a box near the top and again lower down
- *   note       – optional placeholder note (e.g. how a product is arranged), shown highlighted
+ *   arranged   – optional "How this is arranged" text (e.g. referral to a specialist colleague)
+ *   note       – optional placeholder note, shown highlighted
  */
 
 // Named svc_* because the shared header and footer use $group and $item in their menu loops.
@@ -77,6 +78,13 @@ require SITE_ROOT . '/includes/header.php';
         <?php endforeach; ?>
       </div>
     </div>
+
+    <?php if (!empty($service['arranged'])): ?>
+      <div class="arranged-box">
+        <h2 class="arranged-title">How this is arranged</h2>
+        <p><?= e($service['arranged']) ?></p>
+      </div>
+    <?php endif; ?>
   </div>
 </section>
 

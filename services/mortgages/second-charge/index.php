@@ -3,7 +3,7 @@
  * SECOND CHARGE MORTGAGES
  * COMPLIANCE: The content of this page must be approved by Winstree Financial
  * Services' compliance team before going live.
- * CONFIRM: whether second charge mortgages are advised on directly or referred to a specialist.
+ * Second charge mortgages are referred to a specialist, authorised colleague ('arranged' below).
  */
 require __DIR__ . '/../../../includes/bootstrap.php';
 
@@ -41,7 +41,8 @@ $service = [
         ['Are second charge mortgages regulated?', 'Second charge mortgages on the home you live in are regulated by the Financial Conduct Authority.'],
     ],
     'warnings' => [$warnings['second_charge'], $warnings['repossession']],
-    'note'     => '[CONFIRM: Does Vijay advise on second charge mortgages directly, or refer clients to a specialist? Update this page to match.]',
+    'arranged' => $specialist_referral,
+    'note'     => '',
 ];
 
 require SITE_ROOT . '/includes/service-page.php';

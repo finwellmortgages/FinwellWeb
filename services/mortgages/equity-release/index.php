@@ -3,8 +3,7 @@
  * EQUITY RELEASE
  * COMPLIANCE: The content of this page must be approved by Winstree Financial
  * Services' compliance team before going live.
- * CONFIRM: equity release advice needs a specialist qualification and permission.
- * Confirm whether Vijay advises directly or refers clients to a specialist.
+ * Equity release is referred to a specialist, authorised colleague ('arranged' below).
  */
 require __DIR__ . '/../../../includes/bootstrap.php';
 
@@ -44,7 +43,8 @@ $service = [
         ['Should I involve my family?', 'We strongly encourage it. Equity release affects what you can leave to them, so it helps if they understand your decision.'],
     ],
     'warnings' => [$warnings['equity_release'], $warnings['estate_benefits']],
-    'note'     => '[CONFIRM: Equity release advice needs a specialist qualification and permission. Does Vijay advise on equity release directly, or refer clients to a specialist? Update this page to match.]',
+    'arranged' => $specialist_referral,
+    'note'     => '',
 ];
 
 require SITE_ROOT . '/includes/service-page.php';
